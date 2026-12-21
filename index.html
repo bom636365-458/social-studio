@@ -2095,7 +2095,7 @@ function zoom(z){state.z=Math.max(.7,Math.min(1.8,z));$('#stage').style.setPrope
 $('#zi').onclick=()=>zoom(state.z+.15);$('#zo').onclick=()=>zoom(state.z-.15);$('#zr').onclick=()=>zoom(1);
 $('#q').addEventListener('input',e=>{state.q=e.target.value.trim();renderList();const v=visible();$('#cnt').textContent=v.length+'개 성취기준'});
 $('#themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
-function fromHash(){const m=/^#m(\d{3})$/.exec(location.hash);return m&&STD[+m[1]]?+m[1]:idxOf('9사(일사)09-02')}
+function fromHash(){const m=/^#m(\d{3})$/.exec(location.hash);return m&&STD[+m[1]]?+m[1]:0}
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==state.cur)go(i)});
 go(fromHash());
 </script>
